@@ -1,0 +1,238 @@
+:root {
+  --bg-page: #f0f4f8;
+  --bg-card: #ffffff;
+  --bg-subtle: #e6eef5;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --border-color: #dbe4ee;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-soft: 0 6px 20px rgba(30, 41, 59, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Search Bar */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--bg-card);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-color);
+}
+
+.search-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.search-btn {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Current Weather Card */
+.current-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.current-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.current-city {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.current-condition {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.current-temp-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.current-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.current-temp {
+  font-size: 3.25rem;
+  font-weight: 700;
+}
+
+.current-details {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.detail-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* 7-Day Forecast */
+.forecast-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.forecast-row {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.forecast-card {
+  flex: 1 1 0;
+  min-width: 96px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.5rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.forecast-day {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.forecast-icon {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.forecast-temps {
+  display: flex;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.temp-max {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.temp-min {
+  color: var(--text-secondary);
+}
+
+/* Small screens */
+@media (max-width: 540px) {
+  .search-form {
+    flex-wrap: wrap;
+  }
+
+  .search-label {
+    width: 100%;
+  }
+
+  .current-card {
+    padding: 1.5rem;
+  }
+
+  .current-temp {
+    font-size: 2.5rem;
+  }
+}
